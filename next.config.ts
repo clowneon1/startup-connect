@@ -2,7 +2,8 @@ import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Set by the Dockerfile; Vercel builds as before.
+  output: process.env.BUILD_STANDALONE ? "standalone" : undefined,
   typescript: {
     ignoreBuildErrors: true,
   },

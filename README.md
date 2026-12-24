@@ -28,3 +28,17 @@ Startup-Connect is a platform designed for startups to showcase their ideas, gai
 ## Get Started
 
 Visit [Startup-Connect](#) to create your profile and start sharing your vision today!
+
+## Run with Docker
+
+1. Copy `.env.example` to `.env` next to `docker-compose.yml` and fill it in. It is never committed or copied into the image.
+2. Create the network shared with nginx, if the server does not have it yet: `docker network create app-net`
+3. Start it:
+
+```bash
+docker compose up -d --build
+```
+
+The site is on http://localhost:3005 (set `HOST_PORT` to change it), and nginx on `app-net` reaches it at `http://startup-connect-web:3000`. Run the same command after `git pull` to update.
+
+After changing `.env`, run `docker compose build --no-cache && docker compose up -d`: some values are built into the pages, and Docker does not notice that the file changed.
